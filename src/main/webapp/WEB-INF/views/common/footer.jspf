@@ -1,0 +1,8 @@
+<%-- 모든 화면 맨 아래에 붙는 공통 바닥글 --%>
+<%@ page pageEncoding="UTF-8" %>
+</main>
+<footer class="footer">
+    산타의 선물 찾기 · Spring Boot + JSP + MyBatis
+</footer>
+</body>
+</html>

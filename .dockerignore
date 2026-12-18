@@ -1,0 +1,7 @@
+# Docker 빌드에 보낼 필요 없는 파일 (빌드가 빨라지고 비밀 파일이 이미지에 들어가지 않는다)
+target/
+data/
+.git/
+.idea/
+.vscode/
+*.log

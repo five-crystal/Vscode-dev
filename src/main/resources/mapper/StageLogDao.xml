@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- StageLogDao 인터페이스의 실제 SQL -->
+<mapper namespace="com.santaescape.dao.StageLogDao">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO stage_log (play_id, stage, wrong_count, cleared_at)
+        VALUES (#{playId}, #{stage}, #{wrongCount}, #{clearedAt})
+    </insert>
+
+    <select id="findByPlayId" resultType="StageLog">
+        SELECT id, play_id, stage, wrong_count, cleared_at
+          FROM stage_log
+         WHERE play_id = #{playId}
+         ORDER BY cleared_at, id
+    </select>
+</mapper>

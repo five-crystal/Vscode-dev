@@ -1,0 +1,6 @@
+# 테스트 전용 설정: 메모리 H2를 써서 테스트가 끝나면 데이터가 사라진다 (개발 DB를 건드리지 않음)
+spring:
+  datasource:
+    url: jdbc:h2:mem:santa-test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:

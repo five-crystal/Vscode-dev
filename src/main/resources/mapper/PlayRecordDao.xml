@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- PlayRecordDao 인터페이스의 실제 SQL -->
+<mapper namespace="com.santaescape.dao.PlayRecordDao">
+
+    <sql id="columns">
+        id, board_id, mode, started_at, finished_at, wrong_count
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO play_record (board_id, mode, started_at, wrong_count)
+        VALUES (#{boardId}, #{mode}, #{startedAt}, 0)
+    </insert>
+
+    <select id="findById" resultType="PlayRecord">
+        SELECT <include refid="columns"/> FROM play_record WHERE id = #{id}
+    </select>
+
+    <select id="findByBoardId" resultType="PlayRecord">
+        SELECT <include refid="columns"/>
+          FROM play_record
+         WHERE board_id = #{boardId}
+         ORDER BY id DESC
+    </select>
+
+    <!-- 읽고 더해서 다시 쓰지 않고 SQL 한 번으로 더한다: 동시에 요청이 와도 숫자가 빠지지 않는다 -->
+    <update id="addWrongCount">
+        UPDATE play_record
+           SET wrong_count = wrong_count + #{count}
+         WHERE id = #{id}
+    </update>
+
+    <!-- finished_at IS NULL 조건: 성공 QR을 두 번 찍어도 처음 끝난 시각이 유지된다 -->
+    <update id="finish">
+        UPDATE play_record
+           SET finished_at = #{finishedAt}
+         WHERE id = #{id}
+           AND finished_at IS NULL
+    </update>
+</mapper>

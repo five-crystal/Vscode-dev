@@ -1,0 +1,8 @@
+{
+  // VS Code에서 이 폴더를 열면 아래 확장을 설치하라고 안내한다.
+  "recommendations": [
+    "vscjava.vscode-java-pack",          // 자바 개발 기본 (언어 지원, 디버거, Maven, 테스트)
+    "vmware.vscode-boot-dev-pack",       // Spring Boot 도구 (application.yml 자동완성, 대시보드)
+    "ms-azuretools.vscode-containers"    // Dockerfile, compose.yaml 편집과 실행
+  ]
+}

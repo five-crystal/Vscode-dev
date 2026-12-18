@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- QuestionDao 인터페이스의 실제 SQL -->
+<mapper namespace="com.santaescape.dao.QuestionDao">
+
+    <sql id="columns">
+        id, board_id, before_text, answer, after_text, wrong1, wrong2, created_at
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO question (board_id, before_text, answer, after_text, wrong1, wrong2, created_at)
+        VALUES (#{boardId}, #{beforeText}, #{answer}, #{afterText}, #{wrong1}, #{wrong2}, #{createdAt})
+    </insert>
+
+    <select id="findById" resultType="Question">
+        SELECT <include refid="columns"/> FROM question WHERE id = #{id}
+    </select>
+
+    <select id="findByBoardId" resultType="Question">
+        SELECT <include refid="columns"/>
+          FROM question
+         WHERE board_id = #{boardId}
+         ORDER BY id
+    </select>
+
+    <select id="countByBoardId" resultType="int">
+        SELECT COUNT(*) FROM question WHERE board_id = #{boardId}
+    </select>
+
+    <update id="update">
+        UPDATE question
+           SET before_text = #{beforeText},
+               answer      = #{answer},
+               after_text  = #{afterText},
+               wrong1      = #{wrong1},
+               wrong2      = #{wrong2}
+         WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM question WHERE id = #{id}
+    </delete>
+</mapper>

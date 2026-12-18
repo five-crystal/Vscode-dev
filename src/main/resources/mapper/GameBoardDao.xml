@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- GameBoardDao 인터페이스의 실제 SQL -->
+<mapper namespace="com.santaescape.dao.GameBoardDao">
+
+    <!-- 여러 SELECT에서 같은 컬럼 목록을 쓰므로 한 곳에 모아 둔다 -->
+    <sql id="columns">
+        id, member_id, title, share_code,
+        room1_name, room1_icon, room2_name, room2_icon, room3_name, room3_icon,
+        lock_code, gift_place, created_at, updated_at
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO game_board (member_id, title, share_code,
+                                room1_name, room1_icon, room2_name, room2_icon, room3_name, room3_icon,
+                                lock_code, gift_place, created_at, updated_at)
+        VALUES (#{memberId}, #{title}, #{shareCode},
+                #{room1Name}, #{room1Icon}, #{room2Name}, #{room2Icon}, #{room3Name}, #{room3Icon},
+                #{lockCode}, #{giftPlace}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <select id="findById" resultType="GameBoard">
+        SELECT <include refid="columns"/> FROM game_board WHERE id = #{id}
+    </select>
+
+    <select id="findByShareCode" resultType="GameBoard">
+        SELECT <include refid="columns"/> FROM game_board WHERE share_code = #{shareCode}
+    </select>
+
+    <select id="findByMemberId" resultType="GameBoard">
+        SELECT <include refid="columns"/>
+          FROM game_board
+         WHERE member_id = #{memberId}
+         ORDER BY id DESC
+    </select>
+
+    <select id="existsByShareCode" resultType="boolean">
+        SELECT COUNT(*) > 0 FROM game_board WHERE share_code = #{shareCode}
+    </select>
+
+    <!-- member_id, share_code, created_at 은 만든 뒤에 바뀌지 않으므로 수정 대상에서 뺀다 -->
+    <update id="update">
+        UPDATE game_board
+           SET title      = #{title},
+               room1_name = #{room1Name}, room1_icon = #{room1Icon},
+               room2_name = #{room2Name}, room2_icon = #{room2Icon},
+               room3_name = #{room3Name}, room3_icon = #{room3Icon},
+               lock_code  = #{lockCode},
+               gift_place = #{giftPlace},
+               updated_at = #{updatedAt}
+         WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM game_board WHERE id = #{id}
+    </delete>
+</mapper>

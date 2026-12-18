@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  MemberDao 인터페이스의 실제 SQL.
+  namespace = 인터페이스 전체 이름, id = 메서드 이름 으로 연결된다.
+  #{값} 은 PreparedStatement의 ? 로 바뀌므로 SQL 인젝션에 안전하다.
+  (${값} 은 문자열을 그대로 붙이므로 사용자 입력에는 절대 쓰지 않는다.)
+-->
+<mapper namespace="com.santaescape.dao.MemberDao">
+
+    <!-- useGeneratedKeys: DB가 만든 자동 증가 번호를 member.id에 채워 준다 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO member (login_id, password, nickname, created_at)
+        VALUES (#{loginId}, #{password}, #{nickname}, #{createdAt})
+    </insert>
+
+    <!-- 결과 컬럼 login_id → 필드 loginId 변환은 application.yml의
+         map-underscore-to-camel-case 설정이 자동으로 해 준다 -->
+    <select id="findByLoginId" resultType="Member">
+        SELECT id, login_id, password, nickname, created_at
+          FROM member
+         WHERE login_id = #{loginId}
+    </select>
+
+    <select id="existsByLoginId" resultType="boolean">
+        SELECT COUNT(*) > 0
+          FROM member
+         WHERE login_id = #{loginId}
+    </select>
+</mapper>

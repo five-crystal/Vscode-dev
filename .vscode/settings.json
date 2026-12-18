@@ -1,0 +1,6 @@
+{
+  "files.encoding": "utf8",
+  "java.configuration.updateBuildConfiguration": "automatic",
+  // JSP 조각 파일(.jspf)도 JSP처럼 색을 입혀 보여 준다
+  "files.associations": { "*.jspf": "html", "*.jsp": "html", "*.tag": "html" }
+}

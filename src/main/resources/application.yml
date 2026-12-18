@@ -1,0 +1,94 @@
+# =====================================================================
+# 공통 설정 (모든 환경)
+#   - 개발: 아무 설정 없이 실행하면 dev 프로필 (H2 파일 DB)
+#   - 배포: SPRING_PROFILES_ACTIVE=prod 환경변수로 prod 프로필 (MySQL)
+# =====================================================================
+spring:
+  application:
+    name: santa-escape
+  profiles:
+    default: dev
+
+  # View 설정: Controller가 "board/list"를 돌려주면 /WEB-INF/views/board/list.jsp 를 보여 준다.
+  # WEB-INF 아래에 두면 브라우저가 JSP 주소로 직접 들어올 수 없다(반드시 Controller를 거친다).
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
+
+  # Flyway: 서버 시작 때 db/migration 폴더의 SQL을 순서대로 실행해 테이블을 맞춘다
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+# MyBatis 설정
+mybatis:
+  mapper-locations: classpath:mapper/*.xml        # SQL XML 파일 위치
+  type-aliases-package: com.santaescape.model     # XML에서 resultType="Member"처럼 짧게 쓰기
+  configuration:
+    map-underscore-to-camel-case: true            # DB의 login_id → 자바의 loginId 자동 변환
+
+server:
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+  # 프록시(Render, Railway 등) 뒤에서 https 주소를 올바르게 인식하게 한다
+  forward-headers-strategy: framework
+
+# 운영 도구: 헬스 체크만 바깥에 공개한다
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+# API 문서 (Swagger UI) 주소
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  paths-to-match: /api/**
+
+---
+# =====================================================================
+# dev: 내 컴퓨터에서 개발할 때
+#   DB 설치 없이 H2를 쓴다. 데이터는 프로젝트 폴더의 data/ 에 파일로 남는다.
+#   MODE=MySQL: 배포용 MySQL과 SQL 문법을 최대한 맞춘다.
+#   DB 내용 보기: http://localhost:8080/h2-console (JDBC URL은 아래 url 그대로)
+# =====================================================================
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:file:./data/santa;MODE=MySQL;DATABASE_TO_LOWER=TRUE;NON_KEYWORDS=USER
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+
+logging:
+  level:
+    com.santaescape.dao: debug   # 개발 중에는 실행되는 SQL을 로그로 본다
+
+---
+# =====================================================================
+# prod: 배포 서버
+#   비밀번호 같은 값은 코드에 쓰지 않고 환경변수로 받는다.
+#   DB_URL 예) jdbc:mysql://호스트:3306/santa?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+# =====================================================================
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: ${PORT:8080}   # 배포 서비스가 정해 주는 포트를 쓴다
