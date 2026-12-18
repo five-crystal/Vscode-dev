@@ -5,3 +5,11 @@ data/
 .DS_Store
 node_modules/
 game/dist/
+
+# Eclipse가 만드는 설정 파일 (PC마다 다르므로 올리지 않는다. 가져오기(Import) 하면 다시 생긴다)
+.project
+.classpath
+.settings/
+.factorypath
+bin/
+.metadata/
